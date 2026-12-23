@@ -10,7 +10,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const scale = (a, s) => a.map((x) => x * s);
 const LIGHT = Number(query.get('light')) || 3.2;   // 看板の光が街を照らす強さ
-const storeName = (w) => ({ 'store.steampowered.com': 'Steam', 'www.roblox.com': 'Roblox', 'www.fab.com': 'Fab' })[new URL(w.url).hostname] ?? 'ストアページ';
+const storeName = (w) => ({ 'store.steampowered.com': 'Steam', 'www.roblox.com': 'Roblox', 'www.fab.com': 'Fab', 'cozns.github.io': '作品ページ' })[new URL(w.url).hostname] ?? 'ストアページ';
 
 const VS = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
