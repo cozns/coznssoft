@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daddy's Waiting for Us | coznssoft</title>
+<meta name="description" content="5歳の息子を隠して育てる母の、ターン制ローグライク × かばん整理サバイバル。2027年第1四半期、Steamで配信予定。">
+<meta property="og:title" content="Daddy's Waiting for Us">
+<meta property="og:description" content="水か、弾か。5歳の息子が部屋で待っている。ターン制ローグライク × かばん整理サバイバル。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cozns.github.io/coznssoft/DaddysWaitingForUs/">
+<meta property="og:image" content="https://cozns.github.io/coznssoft/DaddysWaitingForUs/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:Mincho;src:url(mincho.woff) format("woff");font-display:swap}
+@font-face{font-family:Cinzel;src:url(cinzel.woff) format("woff");font-weight:400 900;font-display:swap}
+:root{--bg:#0a0c0c;--fg:#ece7dc;--sub:#a9aaa2;--line:#2a302f;--hot:#e8913c;--head:Mincho,"Yu Mincho",serif}
+:root:lang(en){--head:Cinzel,Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--fg);font:17px/1.85 "Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+h2{font:700 clamp(27px,4vw,46px)/1.4 var(--head);margin:0;text-wrap:balance;word-break:auto-phrase}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(72px,11vw,140px) 0}
+.clip{overflow-x:clip}
+.btn{display:inline-block;background:var(--hot);color:#140b03;font-weight:700;font-size:17px;line-height:1.3;text-decoration:none;padding:17px 30px;border-radius:3px;transition:background .15s}
+.btn:hover{background:#ffab58}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.when{color:var(--sub);font-size:15px;margin-top:14px}
+header{background:linear-gradient(#0a0c0ccc,#0a0c0c00);position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,4vw,48px)}
+header a,header button{color:var(--fg);font:inherit;font-size:14px;text-decoration:none;background:none;border:0;padding:10px 0;cursor:pointer;text-shadow:0 0 8px #000}
+header a:hover,header button:hover{text-decoration:underline}
+
+.hero{position:relative;min-height:min(100svh,1000px);display:flex;align-items:center;padding:90px 0 60px;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0c0c00 38%,#0a0c0cd9 78%),linear-gradient(#0a0c0c00 72%,var(--bg))}
+.hero .in{position:relative;z-index:1;width:min(420px,100%);margin-left:auto;margin-right:clamp(20px,6vw,110px)}
+.hero h1{margin:0}.hero h1 img{width:min(380px,78vw)}
+.genre{font-size:15px;color:var(--fg);margin:22px 0 12px}
+.lead{font:700 clamp(24px,2.5vw,33px)/1.55 var(--head);margin-bottom:28px}
+
+.choice{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bag{--c:calc(100%/5);position:relative;aspect-ratio:5/4;background:#0d1615;border:2px solid #56635f;border-radius:4px;background-image:linear-gradient(#26332f 1px,transparent 1px),linear-gradient(90deg,#26332f 1px,transparent 1px);background-size:20% 25%}
+.it{position:absolute;left:calc(var(--x)*20%);top:calc(var(--y)*25%);width:calc(var(--w)*20%);height:calc(var(--h)*25%);padding:3px}
+.it i{display:flex;width:100%;height:100%;background:var(--t);border:1px solid #ffffff2e;transition:box-shadow .25s,border-color .25s}
+.it img{width:100%;height:100%;object-fit:contain;padding:4%}
+.it.near i{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.slot i{border:2px dashed #b9b19c;background:#ffffff0a}
+.slot.full i{border:1px solid #ffffff2e;background:#3a3321;flex-direction:column}
+.slot.full img{animation:drop .22s ease-out}
+.slot.two img{height:50%}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+.choice p.ask{color:var(--sub);margin:14px 0 24px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts button{color:var(--fg);background:#141a19;border:1px solid #3c4643;border-radius:4px;padding:12px 8px 10px;font:inherit;font-size:15px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opts button:hover{border-color:#8b958f;background:#1b2321}
+.opts button[aria-pressed=true]{border-color:var(--hot);background:#2a1d10}
+.opts span{display:flex;height:92px;justify-content:center;align-items:center;margin-bottom:8px}
+.opts img{max-height:92px;min-width:0}.opts .pair img{max-height:52px}
+.res{min-height:7.6em;margin-top:24px;font:700 20px/1.75 var(--head)}
+.res small{display:block;font:15px/1.7 "Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;color:var(--sub);margin-top:8px}
+
+.film{position:relative;padding:0;height:min(56.25vw,100svh);overflow:hidden;background:#050606}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050606d9,#05060699 45%,#05060626 80%)}
+.syn{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2vw,30px);width:min(1120px,100% - 40px);margin-inline:auto;font:700 clamp(19px,2.2vw,31px)/1.65 var(--head)}
+.js .syn p{transform:translateX(-100vw)}
+.js .on .syn p{transform:none;transition:transform 1s cubic-bezier(.16,.8,.3,1)}
+.js .on .syn p:nth-child(2){transition-delay:.18s}.js .on .syn p:nth-child(3){transition-delay:.36s}.js .on .syn p:nth-child(4){transition-delay:.54s}
+
+.feat article>*{position:relative}.feat article>div{z-index:1}
+.feat{--m:max(20px,(100vw - 1120px)/2)}
+.js .feat article>img{transform:translateX(calc(-100% - var(--m)))}.js .feat article>div{transform:translateX(calc(var(--m) - 100vw))}
+.js .feat article:nth-child(even)>img{transform:translateX(calc(100% + var(--m)))}.js .feat article:nth-child(even)>div{transform:translateX(calc(100vw - var(--m)))}
+.js .feat article.on>*{transform:none!important;transition:transform 1.1s cubic-bezier(.16,.8,.3,1)}
+.feat{display:grid;gap:clamp(56px,8vw,104px)}
+.feat article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.feat article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.feat article:nth-child(even) img{order:2}
+.feat h2{font-size:clamp(25px,3vw,36px)}
+.feat p{color:#cbc9c0;margin-top:12px}
+.feat img{width:100%}
+
+.story{padding:0;background:linear-gradient(90deg,var(--bg) 24%,#0a0c0c00 50%),linear-gradient(var(--bg),#0a0c0c00 14%,#0a0c0c00 86%,var(--bg)),url(img/story.webp) 100% 50%/78% auto no-repeat}
+.story .wrap{min-height:42vw;display:flex;align-items:center}
+.story .t{width:min(440px,42%)}
+.story p{margin-top:14px;font:700 clamp(17px,1.6vw,21px)/1.8 var(--head)}.story h2+p{margin-top:26px}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shots button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.shots img{width:100%;transition:filter .2s;filter:brightness(.88)}.shots button:hover img{filter:none}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,1600px);max-height:94vh}
+dialog::backdrop{background:#000d}
+dialog img{max-height:94vh;cursor:zoom-out}
+
+.last{position:relative;text-align:center;border-top:1px solid var(--line)}
+.last h2{margin-bottom:30px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--sub);font-size:14px}
+footer a{color:inherit}
+.bar{display:none}
+
+@media(max-width:1200px){.hero picture img{object-position:55% 40%}}
+@media(max-width:800px){
+ body{font-size:16px}
+ .hero{align-items:flex-end;min-height:100svh;padding:90px 0 36px}
+ .hero picture{height:70svh}
+ .hero picture img{object-position:50% 70%}
+ .hero::after{background:linear-gradient(#0a0c0c00 36%,#0a0c0cd9 56%,var(--bg) 69%)}
+ .hero .in{margin:0 auto;width:calc(100% - 40px)}
+ .hero h1 img{width:min(230px,56vw)}
+ .genre{margin:14px 0 6px;font-size:14px}.lead{margin-bottom:18px}
+ .choice,.feat article,.feat article:nth-child(even){grid-template-columns:minmax(0,1fr)}
+ .feat article:nth-child(even) img{order:0}
+ .shots{grid-template-columns:1fr 1fr}
+ .story{background:linear-gradient(#0a0c0c00 250px,var(--bg) 380px),url(img/story.webp) 48% 0/auto 400px no-repeat;padding:350px 0 40px}
+ .story .wrap{min-height:0}.story .t{width:100%}
+ .film{height:min(620px,86svh)}.film::after{background:#050606a6}
+ .bar{display:block;position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#0a0c0cf2;border-top:1px solid var(--line);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .bar.on{transform:none;visibility:visible}
+ .bar .btn{display:block;text-align:center;padding:14px}
+ footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .syn p,.js .feat article>*{transform:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header><a href="../">coznssoft</a><button id="lang" lang="en">English</button></header>
+
+<main>
+<div class="hero">
+ <picture><source media="(max-width:800px)" srcset="img/hero_tall.webp"><img src="img/hero.webp" alt="" fetchpriority="high"></picture>
+ <div class="in">
+  <h1><img src="img/logo.webp" width="884" height="720" alt="Daddy's Waiting for Us"></h1>
+  <p class="genre" data-en="Turn-based roguelike × bag-packing survival">ターン制ローグライク × かばん整理サバイバル</p>
+  <p class="lead" data-en="Water or ammo?<br>Your five-year-old is waiting at home.">水か、弾か。<br>5歳の息子が、<br>部屋で待っている。</p>
+  <a class="btn" data-steam="hero" data-en="Wishlist on Steam">Steamでウィッシュリストに入れる</a>
+  <p class="when" data-en="Coming to Steam in Q1 2027">2027年第1四半期、Steamで配信予定</p>
+ </div>
+</div>
+
+<section id="bag"><div class="wrap choice">
+ <div class="bag" id="grid">
+  <div class="it" style="--x:0;--y:0;--w:3;--h:2;--t:#4a3a1c"><i><img src="img/painting.webp" alt=""></i></div>
+  <div class="it" style="--x:3;--y:0;--w:2;--h:2;--t:#23382c"><i><img src="img/boots.webp" alt=""></i></div>
+  <div class="it" id="pistol" style="--x:0;--y:2;--w:2;--h:1;--t:#28323f"><i><img src="img/pistol.webp" alt=""></i></div>
+  <div class="it" style="--x:0;--y:3;--w:1;--h:1;--t:#3a3321"><i><img src="img/canned_food.webp" alt=""></i></div>
+  <div class="it" id="bandage" style="--x:1;--y:3;--w:1;--h:1;--t:#3a3321"><i><img src="img/bandage.webp" alt=""></i></div>
+  <div class="it slot" id="slot" style="--x:2;--y:2;--w:1;--h:2;--t:none"><i></i></div>
+  <div class="it" style="--x:3;--y:2;--w:1;--h:2;--t:#33291c"><i><img src="img/knife.webp" alt=""></i></div>
+  <div class="it" style="--x:4;--y:2;--w:1;--h:1;--t:#4a3a1c"><i><img src="img/crayon.webp" alt=""></i></div>
+  <div class="it" style="--x:4;--y:3;--w:1;--h:1;--t:#3a3321"><i><img src="img/canned_food.webp" alt=""></i></div>
+ </div>
+ <div>
+  <h2 data-en="Two cells left. What do you take?">空きは2マス。<br>どれを持って帰る？</h2>
+  <p class="ask" data-en="Only one fits. The rest stays behind.">入るのは1つだけ。残りは、置いていく。</p>
+  <div class="opts">
+   <button aria-pressed="false" data-pick="water"><span><img src="img/water_bottle.webp" alt=""></span><b data-en="Water">水</b></button>
+   <button aria-pressed="false" data-pick="ammo"><span class="pair"><img src="img/pistol_ammo.webp" alt=""><img src="img/pistol_ammo.webp" alt=""></span><b data-en="Ammo">弾</b></button>
+   <button aria-pressed="false" data-pick="med"><span><img src="img/antiseptic.webp" alt=""></span><b data-en="Antiseptic">消毒液</b></button>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="film" id="film">
+ <video muted loop playsinline preload="metadata" poster="img/poster.jpg" src="bg.mp4" aria-hidden="true" tabindex="-1"></video>
+ <div class="syn">
+  <p data-en="The men died, one after another.<br>Only the women are left in the colony.">男が次々に死に、<br>女だけが残ったコロニー。</p>
+  <p data-en="Nora is raising her five-year-old son, Theo,<br>hidden in her room.">ノラは、5歳の息子テオを<br>部屋に隠して育てている。</p>
+  <p data-en="The rations are for one.<br>If anyone finds him, they will take him away.">届く配給は1人分。<br>見つかれば、テオは連れて行かれる。</p>
+  <p data-en="So she goes outside. Alone.">だから、外へ出る。ひとりで。</p>
+ </div>
+</section>
+
+<section class="clip"><div class="wrap feat">
+ <article><img loading="lazy" width="960" height="380" src="img/f_fight.webp" alt=""><div>
+  <h2 data-en="You fight with what you packed">戦いは、かばんの中身で</h2>
+  <p data-en="Short, turn-based fights. If it isn't in your bag, you can't use it.">短いターン制の戦闘。使えるのは、かばんに入れてきた物だけ。</p></div></article>
+ <article><img loading="lazy" width="960" height="380" src="img/f_door.webp" alt=""><div>
+  <h2 data-en="Go deeper, or turn back">進むか、引き返すか</h2>
+  <p data-en="The deeper you go, the better the loot, and the harder it is to get home.">奥へ行くほど良い物があり、奥へ行くほど帰れなくなる。</p></div></article>
+ <article><img loading="lazy" width="960" height="380" src="img/f_deep.webp" alt=""><div>
+  <h2 data-en="One life">命は一度きり</h2>
+  <p data-en="Fall once, and it all starts over. Nothing carries on.">倒れたら、最初から。何も引き継がない。</p></div></article>
+</div></section>
+
+<section class="story"><div class="wrap"><div class="t">
+ <h2 data-en="“Daddy’s waiting for us.”">「お父さんが<br>待ってるわ。」</h2>
+ <p data-en="One mother, keeping one small boy alive.">母親がひとり、小さな男の子を守り抜く。</p>
+ <p data-en="Nowhere in this world is safe for him.">この子にとって、<br>安息の地はどこにもない――</p>
+</div></div></section>
+
+<section><div class="wrap shots" id="shots"></div></section>
+
+<section class="last"><div class="wrap">
+ <h2 data-en="He’s waiting for you to come home.">あの子が、帰りを待っている。</h2>
+ <a class="btn" data-steam="footer" data-en="Wishlist on Steam">Steamでウィッシュリストに入れる</a>
+ <p class="when" data-en="Q1 2027 · Windows · Single-player · English / Japanese">2027年第1四半期 · Windows · 1人用 · 日本語 / 英語</p>
+</div></section>
+</main>
+<footer><div class="wrap">© coznssoft · <a href="https://x.com/CoznsSoft">X</a></div></footer>
+<div class="bar" id="bar"><a class="btn" data-steam="bar" data-en="Wishlist on Steam">Steamでウィッシュリストに入れる</a></div>
+<dialog id="big"><img alt=""></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RES={
+ water:{img:['water_bottle'],near:null,ja:['今夜、テオは水を飲める。','でも、銃の弾は残り少ない。帰り道で何かに会ったら。'],en:['Tonight, Theo has water.','But the gun is nearly empty, and the way home is long.']},
+ ammo:{img:['pistol_ammo','pistol_ammo'],near:'#pistol',ja:['銃の隣に、弾を置いた。帰り道は戦える。','でも、テオの水はない。'],en:['Ammo beside the gun. You can fight your way home.','But there is no water for Theo.']},
+ med:{img:['antiseptic'],near:'#bandage',ja:['包帯の隣に、消毒液を置いた。傷がよく治る。','隣り合えば、効く。でも、テオの水はない。'],en:['Antiseptic beside the bandage. It heals more.','Things work when they touch. But there is no water for Theo.']}
+};
+const FIRST={ja:'選ぶと、かばんに入ります。',en:'Pick one to pack it.'};
+let lang='ja',pick=null;
+$$('[data-en]').forEach(e=>e.dataset.ja=e.innerHTML);
+function draw(){
+ const r=RES[pick];
+ $('#res').innerHTML=r?`${r[lang][0]}<small>${r[lang][1]}</small>`:`<small>${FIRST[lang]}</small>`;
+}
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ $$('[data-en]').forEach(e=>e.innerHTML=e.dataset[l]);
+ const b=$('#lang');b.textContent=l==='ja'?'English':'日本語';b.lang=l==='ja'?'en':'ja';
+ $$('[data-steam]').forEach(a=>a.href=`https://store.steampowered.com/app/5868080/?utm_source=coznssoft&utm_medium=lp&utm_campaign=${l}&utm_content=${a.dataset.steam}`);
+ draw();
+}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q==='en'||q==='ja'?q:(navigator.language||'').startsWith('ja')?'ja':'en');
+$('#lang').onclick=()=>setLang(lang==='ja'?'en':'ja');
+$$('[data-pick]').forEach(b=>b.onclick=()=>{
+ pick=b.dataset.pick;const r=RES[pick];
+ $$('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $$('.near').forEach(x=>x.classList.remove('near'));
+ $('#slot').className='it slot full'+(r.img.length>1?' two':'');
+ $('#slot i').innerHTML=r.img.map(n=>`<img src="img/${n}.webp" alt="">`).join('');
+ if(r.near){$(r.near).classList.add('near');$('#slot').classList.add('near')}
+ draw();
+});
+const big=$('#big');
+for(let i=1;i<=6;i++){const b=document.createElement('button');b.setAttribute('aria-label','Screenshot '+i);b.innerHTML=`<img loading="lazy" width="640" height="360" src="img/s${i}_t.webp" alt="">`;b.onclick=()=>{big.firstChild.src=`img/s${i}.webp`;big.showModal()};$('#shots').append(b)}
+big.onclick=()=>big.close();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function enter(el,at,seen){
+ new IntersectionObserver(es=>{const e=es[es.length-1];
+  if(e.intersectionRatio>=at-.005)el.classList.add('on');else if(!e.isIntersecting)el.classList.remove('on');
+  seen&&seen(e.isIntersecting);
+ },{threshold:[0,at-.005]}).observe(el);
+}
+const film=$('#film video');film.muted=true;
+enter($('#film'),2/3,v=>{if(v&&!still)film.play().catch(()=>{});else film.pause()});
+$$('.feat article').forEach(a=>enter(a,1/3));
+new IntersectionObserver(e=>$('#bar').classList.toggle('on',!e[0].isIntersecting)).observe($('.hero .btn'));
+</script>
+</html>
