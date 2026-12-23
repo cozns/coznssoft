@@ -10,7 +10,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const scale = (a, s) => a.map((x) => x * s);
 const LIGHT = Number(query.get('light')) || 3.2;   // 看板の光が街を照らす強さ
-const storeName = (w) => ({ 'store.steampowered.com': 'Steam', 'www.roblox.com': 'Roblox', 'www.fab.com': 'Fab', 'cozns.github.io': '作品ページ' })[new URL(w.url).hostname] ?? 'ストアページ';
+const storeName = (w) => ({ 'store.steampowered.com': 'Steam', 'www.roblox.com': 'Roblox', 'www.fab.com': 'Fab' })[new URL(w.url).hostname] ?? 'ストアページ';
 
 const VS = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
@@ -294,7 +294,10 @@ async function start() {
   // 看板ごとの作品。向きの順に並べて配り、隣どうしで同じ作品にならないようにする
   const lonOf = (c) => Math.atan2(c[0], c[1]);
   const ring = [...signs].sort((a, b) => lonOf(a.center) - lonOf(b.center));
-  ring.forEach((s, i) => { s.near = [-2, -1, 1, 2].map((k) => ring[(i + k + N) % N]); s.work = s.next = i % works.length; s.mix = 0; s.swap = 9 + (i * 5) % 17; });
+  // いつも同じ作品を出す看板 (最初の視点でいちばん大きい 0 番)。ここを起点に配るので、隣とは重ならない
+  const PIN = { sign: 0, work: '06_daddyswaiting' }, pinned = works.findIndex((w) => w.id === PIN.work);
+  const shift = pinned < 0 ? 0 : pinned - ring.findIndex((s) => s.id === PIN.sign) + N * works.length;
+  ring.forEach((s, i) => { s.near = [-2, -1, 1, 2].map((k) => ring[(i + k + N) % N]); s.work = s.next = (i + shift) % works.length; s.mix = 0; s.swap = pinned >= 0 && s.id === PIN.sign ? Infinity : 9 + (i * 5) % 17; });
   // 次の作品: 近くの看板に出ていない物のうち、いちばん出番の少ない物
   const nextWork = (s) => {
     const count = works.map((_, w) => signs.filter((o) => o.next === w).length + (s.near.some((o) => o.next === w) ? 100 : 0) + (w === s.work ? 1000 : 0));
