@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>coznssoft</title>
+<meta name="description" content="日本の個人ゲームスタジオ coznssoft の公式サイト">
+<meta property="og:title" content="coznssoft">
+<meta property="og:description" content="夜の街を見回すと、看板が全部 coznssoft の作品です">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cozns.github.io/coznssoft/">
+<meta property="og:image" content="https://cozns.github.io/coznssoft/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070c;color:#eef2f7;font:15px/1.6 "Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;opacity:0;transition:opacity 1.2s}
+.ready #view{opacity:1}
+h1{position:fixed;left:max(20px,env(safe-area-inset-left));top:18px;margin:0;pointer-events:none}
+h1 img{display:block;width:210px}
+#label{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;text-align:center;white-space:nowrap;padding:6px 16px;background:#05070ce0;border-radius:4px}
+#label.on{opacity:1}#label b{font-size:17px;font-weight:600}#label span{display:block;font-size:12px;color:#b8c3d1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;padding:28px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(#05070c00,#05070ccc);pointer-events:none}
+nav a{pointer-events:auto;color:#d5dde8;text-decoration:none;padding:9px 12px;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:#fff;border-color:#fff}nav a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#hint{position:fixed;right:20px;top:26px;font-size:13px;color:#c3ccd8;transition:opacity .6s;pointer-events:none}#hint.off{opacity:0}
+#load,#error{pointer-events:none}
+#load{position:fixed;left:50%;top:50%;width:180px;height:2px;margin-left:-90px;background:#ffffff26;transition:opacity .4s}
+#bar{height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s}.ready #load,.nogl #load{opacity:0}
+#error{position:fixed;left:20px;right:20px;top:54%;text-align:center}
+.nogl{overflow:auto}.nogl #view,.nogl #hint{display:none}.nogl nav{position:static;padding-top:100px;background:none;gap:16px}.nogl nav img{display:block;width:min(420px,88vw)}
+@media(max-width:600px){h1 img{width:160px}#hint{top:62px;left:20px;right:auto}nav a{padding:7px 9px;font-size:13px}}
+</style>
+<canvas id="view" aria-label="夜の街の 360 度パノラマ。看板に作品が映っています"></canvas>
+<h1><img src="logo.png" alt="coznssoft"></h1>
+<div id="hint">ドラッグで見回す</div>
+<div id="label" aria-hidden="true"><b></b><span></span></div>
+<nav aria-label="作品"></nav>
+<div id="load"><div id="bar"></div></div>
+<div id="error" role="alert"></div>
+<script type="module" src="main.js?v=16"></script>
+</html>
