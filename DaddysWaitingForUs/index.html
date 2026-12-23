@@ -100,6 +100,8 @@ dialog img{max-height:94vh;cursor:zoom-out}
 .last h2{margin-bottom:30px}
 footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--sub);font-size:14px}
 footer a{color:inherit}
+.home img{width:150px}.home:hover img{opacity:.8}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
 .bar{display:none}
 
 @media(max-width:1200px){.hero picture img{object-position:55% 40%}}
@@ -126,7 +128,7 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .syn p,.js .feat article>*{transform:none!important}html{scroll-behavior:auto}}
 </style>
 
-<header><a href="../">coznssoft</a><button id="lang" lang="en">English</button></header>
+<header><a href="../" class="home"><img src="../logo.png" alt="coznssoft"></a><button id="lang" lang="en">English</button></header>
 
 <main>
 <div class="hero">
@@ -200,7 +202,7 @@ footer a{color:inherit}
  <p class="when" data-en="Q1 2027 · Windows · Single-player · English / Japanese">2027年第1四半期 · Windows · 1人用 · 日本語 / 英語</p>
 </div></section>
 </main>
-<footer><div class="wrap">© coznssoft · <a href="https://x.com/CoznsSoft">X</a></div></footer>
+<footer><div class="wrap foot"><a href="../" class="home"><img src="../logo.png" alt="coznssoft"></a><a href="../" data-en="See our other games">ほかの作品を見る</a><a href="https://x.com/CoznsSoft">X</a></div></footer>
 <div class="bar" id="bar"><a class="btn" data-steam="bar" data-en="Wishlist on Steam">Steamでウィッシュリストに入れる</a></div>
 <dialog id="big"><img alt=""></dialog>
 
